@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Touristic Assistant</title>
+
+  <style>
+      body {
+          margin: 0;
+          font-family: Arial, sans-serif;
+          background: #0b1220;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+      }
+
+      /* Chat container */
+      .chat-container {
+          width: 420px;
+          height: 650px;
+          background: #111827;
+          border-radius: 15px;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      }
+
+      /* Header */
+      .header {
+          background: #10b981;
+          color: white;
+          padding: 15px;
+          text-align: center;
+          font-weight: bold;
+      }
+
+      /* Chat box */
+      .chat-box {
+          flex: 1;
+          padding: 10px;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          color: white;
+      }
+
+      /* Messages */
+      .msg {
+          margin: 6px 0;
+          padding: 10px;
+          border-radius: 10px;
+          max-width: 80%;
+      }
+
+      .user {
+          background: #3b82f6;
+          align-self: flex-end;
+          margin-left: auto;
+      }
+
+      .bot {
+          background: #374151;
+          align-self: flex-start;
+      }
+
+      /* Input area */
+      .input-box {
+          display: flex;
+          padding: 10px;
+          background: #0f172a;
+      }
+
+      input {
+          flex: 1;
+          padding: 10px;
+          border: none;
+          border-radius: 8px;
+          outline: none;
+      }
+
+      button {
+          margin-left: 10px;
+          padding: 10px;
+          border: none;
+          background: #10b981;
+          color: white;
+          border-radius: 8px;
+          cursor: pointer;
+      }
+
+      button:hover {
+          background: #059669;
+      }
+  </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+  <div class="header">🌍 Touristic Assistant – Albania: A Hidden Gem</div>
+
+  <div id="chat" class="chat-box"></div>
+
+  <div class="input-box">
+    <input id="input" placeholder="Ask about Albania..." />
+    <button onclick="send()">Send</button>
+  </div>
+</div>
+
+<script>
+
+  const chat = document.getElementById("chat");
+
+  /* Add message */
+  function addMsg(text, type) {
+    const div = document.createElement("div");
+    div.className = "msg " + type;
+    div.textContent = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  /* Bot logic */
+  function botReply(msg) {
+    msg = msg.toLowerCase();
+
+    if (msg.includes("albania") || msg.includes("country")) {
+      return "Albania is a small country located in Southeast Europe on the Balkan Peninsula. It is known for its natural beauty, Mediterranean climate, and peaceful lifestyle. In recent years, Albania has gained attention as a destination that supports both physical and mental health..";
+    }
+
+    if (msg.includes("nature") || msg.includes("environment")) {
+      return "Albania offers a clean and healthy natural environment:\n" +
+        "The Albanian Alps provide fresh air and are free from heavy pollution.\n" +
+        "The Albanian Riviera has a mild climate and calming sea views.\n" +
+        "National parks such as Llogara National Park offer green spaces for relaxation and exercise.\n" +
+        "These natural conditions help reduce stress, improve breathing, and support overall well-being.";
+    }
+
+    if (msg.includes("food") || msg.includes("diet")) {
+      return "Albanian food is influenced by the Mediterranean diet, which is considered one of the healthiest in the world.\n" +
+        "Main characteristics include:\n" +
+        "Fresh fruits and vegetables\n" +
+        "Olive oil as a healthy fat\n" +
+        "Grilled fish and lean meats\n" +
+        "Homemade traditional foods like Byrek\n" +
+        "This diet helps:\n" +
+        "Protect heart health\n" +
+        "Strengthen the immune system\n" +
+        "Maintain balanced nutrition.";
+    }
+
+    if (msg.includes("activities") || msg.includes("sport") || msg.includes("fitness")) {
+      return "Albania’s landscape encourages an active lifestyle:\n" +
+        "Hiking in Valbona Valley National Park\n" +
+        "Swimming along the coast\n" +
+        "Cycling in rural areas\n" +
+        "Outdoor sports like paragliding\n" +
+        "These activities improve physical fitness, strengthen muscles, and boost energy levels.";
+    }
+
+    if (msg.includes("mental") || msg.includes("relax")) {
+      return "Albania is ideal for mental well-being because of its peaceful atmosphere:\n" +
+        "Quiet villages and beaches help reduce anxiety\n" +
+        "Nature supports relaxation and mindfulness\n" +
+        "Friendly communities create a sense of comfort and belonging";
+    }
+
+    if (msg.includes("healthcare") || msg.includes("tourism")) {
+      return "Healthcare services in Albania are generally more affordable than in many European countries\n" +
+        "Wellness tourism is growing, including spa and relaxation experiences\n" +
+        "The capital, Tirana, has improving hospitals and clinics";
+    }
+
+    if (msg.includes("why") || msg.includes("hidden gem")) {
+      return "Less crowded than many tourist destinations\n" +
+        "Affordable cost of living\n" +
+        "Clean and natural environment\n" +
+        "Healthy diet and active lifestyle";
+    }
+
+    return "Ask me about nature, food, activities, mental health, or why Albania is a hidden gem!";
+  }
+
+  /* Send message */
+  function send() {
+    const input = document.getElementById("input");
+    const text = input.value;
+
+    if (!text) return;
+
+    addMsg(text, "user");
+
+    setTimeout(() => {
+      addMsg(botReply(text), "bot");
+    }, 500);
+
+    input.value = "";
+  }
+
+  /* Welcome message */
+  addMsg("Hello! I am your Touristic Assistant. Ask me anything about Albania – A Hidden Gem 🌿", "bot");
+
+</script>
+
+</body>
+</html>
